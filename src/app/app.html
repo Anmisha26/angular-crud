@@ -1,0 +1,56 @@
+<div *ngIf="!isLoggedIn" class="auth-container">
+  <div class="auth-card">
+
+    <h2>{{ isLogin ? 'Login' : 'Register' }}</h2>
+
+    <!-- LOGIN -->
+    <form *ngIf="isLogin" [formGroup]="loginForm" (ngSubmit)="login()">
+      <input placeholder="Email" formControlName="email">
+      <input placeholder="Password" type="password" formControlName="password">
+      <button type="submit" [disabled]="loginForm.invalid">Login</button>
+      <p (click)="toggleForm()">New user? <span>Register</span></p>
+    </form>
+
+    <!-- REGISTER -->
+    <form *ngIf="!isLogin" [formGroup]="registerForm" (ngSubmit)="register()">
+      <input placeholder="Name" formControlName="name">
+      <input placeholder="Email" formControlName="email">
+      <input placeholder="Password" type="password" formControlName="password">
+      <input placeholder="Phone" formControlName="phone">
+      <p style="text-align:left; margin:10px 0 5px;">Gender:</p>
+
+<div style="display:flex; gap:20px; align-items:center; margin-bottom:10px;">
+  <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+    <input type="radio" value="male" formControlName="gender"> Male
+  </label>
+
+  <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+    <input type="radio" value="female" formControlName="gender"> Female
+  </label>
+</div>
+
+<div style="width:100%; text-align:left; margin-top:12px;">
+  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+    <input type="checkbox" formControlName="terms" style="margin:0;">
+    Accept terms
+  </label>
+</div>
+
+
+
+
+
+      <button type="submit" [disabled]="registerForm.invalid">Register</button>
+      <p (click)="toggleForm()">Already registered? <span>Login</span></p>
+    </form>
+
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<app-dashboard
+  *ngIf="isLoggedIn"
+  (logoutEvent)="onLogout()">
+</app-dashboard>
+
+
